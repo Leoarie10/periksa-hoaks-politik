@@ -1,0 +1,102 @@
+{
+  "variant": "R2_title_OCR",
+  "model": "DL-B3",
+  "seed": 42,
+  "image_encoder": "efficientnet_b0",
+  "image_encoder_frozen": true,
+  "image_weights": {
+    "path": "checkpoints/deep_learning_baselines/efficientnet_b0_rwightman-7f5810bc.pth",
+    "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+    "dimension": 1280
+  },
+  "text_encoder": "indobert",
+  "text_encoder_frozen": true,
+  "indobert": {
+    "repo": "indobenchmark/indobert-base-p1",
+    "revision": "c2cd0b51ddce6580eb35263b39b0a1e5fb0a39e2",
+    "files": {
+      "config.json": "c40b372acbdfbde38aa225c6ffdd09d1076904f2445532e2bb7eb92f95fc5954",
+      "pytorch_model.bin": "725fead20c01d47e0192426ac1474eff19e993b52b971c05bca5e96054be41f8",
+      "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "tokenizer_config.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "vocab.txt": "35cfc7be6dc3ec71102248722f352830a8fd89b5a5dadb83d70c2f7794ddbc11"
+    }
+  },
+  "input_image": "template crop RGB letterbox224; internal stamps retained",
+  "input_text": "judul + OCR bersih",
+  "clip_feature": true,
+  "clip_mean": 0.26908069400656814,
+  "clip_std": 0.0388959580605758,
+  "threshold_hoax": 0.5,
+  "label_mapping": {
+    "hoax": 0,
+    "real": 1
+  },
+  "perlakuan": "R2_dropout50",
+  "peran": "pembanding_arsitektur",
+  "checkpoint_sha256": "33a680671f585d576538cf3f0f180a0e23e4526768bb2c5ce3fb27c985becc3e",
+  "configuration": {
+    "version": "uts_visual_features_batch12_v1",
+    "seed": 42,
+    "dataset": "UTS + Hoax_Batch12",
+    "expected_rows": 4983,
+    "preserve_internal_stamps": true,
+    "inpainting": false,
+    "use_yolo": false,
+    "crop_template_ids": [
+      "1838",
+      "1839",
+      "1840"
+    ],
+    "crop_template_strong_min": 0.72,
+    "crop_geometry": "content_bbox_v2_preserve_horizontal_claim",
+    "blur_max_side": 1024,
+    "severe_blur_ocr_skip_below": 30.0,
+    "ocr_languages": [
+      "id",
+      "en"
+    ],
+    "ocr_canvas_size": 1600,
+    "ocr_confidence_min": 0.5,
+    "language_id_probability_min": 0.8,
+    "language_min_words": 8,
+    "topic_out_margin": 0.08,
+    "topic_in_margin": 0.02,
+    "phash_max_distance": 6,
+    "near_image_cosine_min": 0.985,
+    "near_image_phash_max": 12,
+    "ocr_duplicate_cosine_min": 0.97,
+    "ocr_duplicate_ratio_min": 0.92,
+    "ocr_duplicate_min_words": 12,
+    "clip_low_audit_below": 0.18,
+    "clip_low_is_drop_rule": false,
+    "image_size": 224,
+    "epochs": 25,
+    "patience": 5,
+    "batch_size": 32,
+    "feature_batch_size": 24,
+    "bert_batch_size": 16,
+    "max_tokens": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.5,
+    "head_hidden": 128,
+    "embedding_dim": 128,
+    "lstm_hidden": 64,
+    "min_word_frequency": 2,
+    "vocab_limit": 20000,
+    "variants": [
+      "A_input_awal",
+      "B_preprocess_baru",
+      "C_preprocess_plus_CLIP"
+    ],
+    "baseline_models": [
+      "DL-B1",
+      "DL-B2",
+      "DL-B3"
+    ],
+    "test_evaluation": "after_all_validation_selection",
+    "split": "grouped_70_15_15_stratified_by_label_and_batch",
+    "predictive_models": "neural_networks_only"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "variant": "R2_title_OCR",
+  "model": "DL-B1",
+  "seed": 42,
+  "image_encoder": "resnet18",
+  "image_encoder_frozen": true,
+  "image_weights": {
+    "path": "checkpoints/pretrained/resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "dimension": 512
+  },
+  "text_encoder": "bilstm",
+  "text_encoder_frozen": false,
+  "indobert": null,
+  "input_image": "template crop RGB letterbox224; internal stamps retained",
+  "input_text": "judul + OCR bersih",
+  "clip_feature": true,
+  "clip_mean": 0.26908069400656814,
+  "clip_std": 0.0388959580605758,
+  "threshold_hoax": 0.5,
+  "label_mapping": {
+    "hoax": 0,
+    "real": 1
+  },
+  "perlakuan": "R2_dropout50",
+  "peran": "pembanding_arsitektur",
+  "checkpoint_sha256": "4e6121270ddd0b3c3fae12ba2dc343fbad2eb1325c39c152927432358d900950",
+  "configuration": {
+    "version": "uts_visual_features_batch12_v1",
+    "seed": 42,
+    "dataset": "UTS + Hoax_Batch12",
+    "expected_rows": 4983,
+    "preserve_internal_stamps": true,
+    "inpainting": false,
+    "use_yolo": false,
+    "crop_template_ids": [
+      "1838",
+      "1839",
+      "1840"
+    ],
+    "crop_template_strong_min": 0.72,
+    "crop_geometry": "content_bbox_v2_preserve_horizontal_claim",
+    "blur_max_side": 1024,
+    "severe_blur_ocr_skip_below": 30.0,
+    "ocr_languages": [
+      "id",
+      "en"
+    ],
+    "ocr_canvas_size": 1600,
+    "ocr_confidence_min": 0.5,
+    "language_id_probability_min": 0.8,
+    "language_min_words": 8,
+    "topic_out_margin": 0.08,
+    "topic_in_margin": 0.02,
+    "phash_max_distance": 6,
+    "near_image_cosine_min": 0.985,
+    "near_image_phash_max": 12,
+    "ocr_duplicate_cosine_min": 0.97,
+    "ocr_duplicate_ratio_min": 0.92,
+    "ocr_duplicate_min_words": 12,
+    "clip_low_audit_below": 0.18,
+    "clip_low_is_drop_rule": false,
+    "image_size": 224,
+    "epochs": 25,
+    "patience": 5,
+    "batch_size": 32,
+    "feature_batch_size": 24,
+    "bert_batch_size": 16,
+    "max_tokens": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.5,
+    "head_hidden": 128,
+    "embedding_dim": 128,
+    "lstm_hidden": 64,
+    "min_word_frequency": 2,
+    "vocab_limit": 20000,
+    "variants": [
+      "A_input_awal",
+      "B_preprocess_baru",
+      "C_preprocess_plus_CLIP"
+    ],
+    "baseline_models": [
+      "DL-B1",
+      "DL-B2",
+      "DL-B3"
+    ],
+    "test_evaluation": "after_all_validation_selection",
+    "split": "grouped_70_15_15_stratified_by_label_and_batch",
+    "predictive_models": "neural_networks_only"
+  }
+}
